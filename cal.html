@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Календарь на iPhone</title>
+<style>
+:root{--bg:#f6f3fa;--card:#fff;--ink:#2a2338;--mut:#6f6680;--pri:#7b5cc4}
+@media (prefers-color-scheme:dark){:root{--bg:#17141d;--card:#221d2b;--ink:#efeaf7;--mut:#a69cb8;--pri:#a68be8}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif}
+.w{max-width:480px;margin:0 auto;padding:24px 16px}
+.c{background:var(--card);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 2px 12px #0001}
+h1{font-size:22px;margin:0 0 8px}.m{color:var(--mut);font-size:14px}
+a.b,button{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:600;text-decoration:none;margin-top:12px;cursor:pointer}
+a.b{background:var(--pri);color:#fff}button{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+ol{padding-left:20px;margin:8px 0 0}li{margin:4px 0}code{word-break:break-all;font-size:12px;color:var(--mut)}
+</style></head><body><div class="w">
+<div class="c"><h1>📅 Рабочий календарь на iPhone</h1>
+<div class="m">Смены в СМ-Клинике, частные консультации и ваши события из приложения появятся в Календаре iPhone и будут обновляться сами.</div>
+<a class="b" id="go" href="#">Подписаться</a>
+<button id="cp">Скопировать ссылку</button></div>
+<div class="c m"><b>Если окно подписки не появилось:</b>
+<ol><li>Скопируйте ссылку кнопкой выше.</li><li>Настройки → Приложения → Календарь → Учётные записи → Добавить → Другое.</li><li>«Подписной календарь» → вставьте ссылку → Далее → Сохранить.</li></ol>
+<p>Календарь называется «ДиДи Клиника · работа». Обновления приходят примерно раз в час.</p><code id="u"></code></div>
+</div><script>
+(function(){
+  var u=new URLSearchParams(location.search).get('u')||'';
+  var ok=/^https:\/\/script\.google(usercontent)?\.com\/[\w\/.\-]+\?ics=[A-Za-z0-9]+$/.test(u);
+  var go=document.getElementById('go');
+  if(!ok){go.textContent='Ссылка повреждена: откройте эту страницу из приложения';go.removeAttribute('href');return;}
+  var w=u.replace(/^https:/,'webcal:');
+  go.href=w;document.getElementById('u').textContent=u;
+  document.getElementById('cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){document.getElementById('cp').textContent='Скопировано ✓';},function(){prompt('Скопируйте ссылку',u);});};
+  setTimeout(function(){location.href=w;},400);
+})();
+</script></body></html>
